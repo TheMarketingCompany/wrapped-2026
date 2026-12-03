@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMC Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: year-end review for the agency team, in the house look of TMC briefing decks
+   IDEA the TMC deck cover: black stage, magenta-violet glow rising from a corner, gold keyword, white rest
+   PICTURE each card keeps one large figure or object drawn in gold, white and violet
+   COLOUR black ground, TMC gold #dcbe63, glow #ac499c to #511a9c, white text
+   TYPE Montserrat (stand-in for Gotham) for everything, Oswald for the condensed TMC wordmark
+   LAYOUT laptop: text left, picture right, wordmark top right; phone: stacked title, picture, text */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--gold:#dcbe63;--mag:#ac499c;--vio:#511a9c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Montserrat",system-ui,sans-serif;overflow:hidden}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;background:radial-gradient(ellipse 70% 60% at var(--gx,12%) var(--gy,108%),color-mix(in srgb,var(--mag) 85%,transparent) 0%,color-mix(in srgb,var(--vio) 70%,transparent) 38%,transparent 72%),#000;color:#fff;position:relative;display:grid;align-items:center;padding:96px max(5vw,18px) 84px}
+.wm{position:absolute;top:30px;right:max(5vw,18px);text-align:right;line-height:1.1;pointer-events:none}
+.wm b{display:block;font-family:"Oswald","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(16px,1.7vw,22px);color:#fff}
+.wm i{display:block;font-family:"Oswald","Arial Narrow",sans-serif;font-style:normal;font-weight:500;font-size:clamp(10px,.85vw,12px);color:var(--gold);margin-top:2px}
+.in{width:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.one{grid-template-columns:minmax(0,1fr)}
+h1,h2,.big{font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,104px)}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h1 em,h2 em,.lead em{font-style:normal;color:var(--gold)}
+.sub{font-weight:300;font-size:clamp(24px,3.4vw,42px);line-height:1.15;margin:6px 0 0}
+.big{font-size:clamp(70px,14vw,180px);line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold)}
+p{margin:14px 0 0;max-width:34em;font-size:clamp(16px,1.3vw,18px);font-weight:400}
+.lead{font-size:clamp(18px,1.7vw,22px);font-weight:500}
+.small{font-size:13px;opacity:.7;margin-top:18px}
+.kick{font-weight:600;font-size:clamp(15px,1.4vw,18px);margin:0 0 14px;color:var(--gold)}
+.bar{position:fixed;top:0;left:0;right:0;display:flex;gap:4px;padding:12px max(5vw,18px) 0;z-index:5;pointer-events:none}
+.bar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25)}
+.bar i.on{background:var(--gold)}
+.nav{position:fixed;right:max(5vw,18px);bottom:20px;display:flex;gap:10px;z-index:5}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:#000;color:var(--gold);font:700 22px/1 "Montserrat",sans-serif;cursor:pointer}
+.nav button:hover{background:var(--gold);color:#000}
+.nav button:focus-visible,.again:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav button:disabled{opacity:.35;cursor:default}
+.hint{position:fixed;left:max(5vw,18px);bottom:32px;font-size:13px;z-index:5;color:rgba(255,255,255,.6)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center}
+.row b{font-weight:800;color:var(--gold);font-size:clamp(22px,2.6vw,32px)}
+.row .nm{font-weight:700;font-size:clamp(18px,2vw,24px);line-height:1.15}
+.row .nm small{display:block;font-weight:400;font-size:14px;opacity:.7}
+.row .v{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{grid-column:2/4;height:10px;border-radius:5px;background:rgba(255,255,255,.12)}
+.track span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold),#f0dc9c);width:var(--w);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.fig{position:relative;min-height:320px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.stick{position:relative;min-height:340px;overflow:hidden}
+.stick span{border:1px solid rgba(220,190,99,.6);position:absolute;padding:12px 18px;border-radius:12px;font-weight:700;font-size:clamp(14px,1.6vw,20px);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid rgba(220,190,99,.4)}
+.tl li:last-child{border-bottom:1px solid rgba(220,190,99,.4)}
+.tl time{font-weight:700;color:var(--gold);white-space:nowrap}
+.route{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:14px}
+.route:before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:2px;background:var(--gold)}
+.route li{position:relative;padding-left:40px;font-weight:600;font-size:clamp(17px,1.7vw,21px)}
+.route li:before{content:"";position:absolute;left:2px;top:4px;width:22px;height:22px;border-radius:50%;background:#000;border:3px solid var(--gold)}
+.route li small{display:block;font-weight:400;font-size:14px;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{padding:7px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-weight:600;font-size:14px;white-space:nowrap}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:18px;margin-top:8px}
+.duo .big{font-size:clamp(64px,10vw,140px)}
+.duo div>span{display:block;font-weight:500;margin-top:6px}
+.names{font-weight:800;font-size:clamp(26px,4vw,54px);line-height:1.12;letter-spacing:-.01em;margin:0}
+.names em{font-style:normal;font-weight:300;color:var(--gold)}
+.again{margin-top:26px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--gold);color:#000;font:700 17px/1 "Montserrat",sans-serif;cursor:pointer}
+.word{font-weight:800;font-size:clamp(60px,12vw,160px);line-height:.95;letter-spacing:-.02em;margin:6px 0 0;color:var(--gold)}
+@media(max-width:760px){
+.in{grid-template-columns:minmax(0,1fr);gap:22px}
+.s{align-items:start;padding-top:96px;padding-bottom:104px}
+.wm{top:26px}
+.fig{min-height:230px}
+.stick{min-height:250px}
+.hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.track span{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<main class="deck" id="deck" tabindex="0" aria-label="TMC Wrapped 2026, Karten zum Durchklicken">
+
+<section class="s" style="--gx:8%;--gy:110%" aria-label="Start">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+            <h1><em>Wrapped</em> 2026</h1>
+      <p class="sub">Das TMC-Jahr im Rückblick</p>
+      <p class="lead">Unser Jahr in Kunden, Projekten und ein paar Zahlen zum Schmunzeln.</p>
+      <p>Tippen, wischen oder Pfeiltaste drücken.</p>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="cover"></svg></div>
+  </div>
+</section>
+
+<section class="s" style="--gx:95%;--gy:105%" aria-label="Postfach">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Fangen wir beim Postfach an</p>
+      <div class="big">≈<span data-n="3100">3.100</span></div>
+      <h2>Mail-Verläufe</h2>
+      <p class="lead">sind 2026 allein in einem einzigen Postfach gelandet. Bei rund 1.150 davon haben wir selbst geantwortet.</p>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="mail"></svg></div>
+  </div>
+</section>
+
+<section class="s" style="--gx:5%;--gy:-5%" aria-label="Top-Kunden">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Unsere Top-Kunden 2026</p>
+      <h2>Für <em>PMI</em> haben wir die meisten Projekte gestartet.</h2>
+      <p>Gezählt sind die Projekte, die 2026 pro Kunde neu angelegt wurden.</p>
+    </div>
+    <div class="rows" id="clients"></div>
+  </div>
+</section>
+
+<section class="s" style="--gx:100%;--gy:0%" aria-label="Top-Codename">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Unser meistgespielter Codename</p>
+      <div class="word">Atlas</div>
+      <p class="lead">So heißt Brauns Online-Schulung für Verkäuferinnen und Verkäufer im Handel. <span data-n="25">25</span>-mal haben wir 2026 dafür gearbeitet.</p>
+      <p>Bei unseren Kunden haben Produkte und Projekte oft eigene Codenamen. Das sind die, die uns 2026 am häufigsten begegnet sind.</p>
+    </div>
+    <div class="rows" id="codes"></div>
+  </div>
+</section>
+
+<section class="s" style="--gx:10%;--gy:105%" aria-label="Top-Genre">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Unser Top-Genre</p>
+      <div class="word" >Sticker.</div>
+      <p class="lead"><span data-n="156">156</span> Mail-Verläufe hatten „Sticker“ im Betreff.</p>
+      <p>Für Akkusauger, Saugroboter, Espressomaschinen und Kaffeevollautomaten, bis hin zu ZYN-Stickern für den Motorsport in Abu Dhabi.</p>
+    </div>
+    <div class="stick" id="stick" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="s" style="--gx:90%;--gy:110%" aria-label="Feedbackrunden">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Noch eine Runde?</p>
+      <div class="big"><span data-n="236">236</span></div>
+      <h2>Mal hieß es: <em>noch eine Runde</em>.</h2>
+      <p class="lead">So viele Mail-Verläufe hatten „Runde“ oder „Round“ im Betreff. Rekord: ein Display für Bosch-Küchengeräte, das in die sechste Runde ging, bevor es auf die Reise zu BSH ging.</p>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="rings"></svg></div>
+  </div>
+</section>
+
+<section class="s" style="--gx:0%;--gy:50%" aria-label="BSH-Jahr">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Bosch und Siemens Hausgeräte (BSH)</p>
+      <h2><em>21 Projekte</em> rund um Küche und Haushalt.</h2>
+      <p>Für BSH gestalten wir alles, was Bosch- und Siemens-Geräte im Laden gut aussehen lässt: Displays, Aufsteller, Infokarten und Sticker. 2026 ging es um Heißluftfritteusen, Kaffeemaschinen, Staubsauger, Saugroboter, Wischsauger und Stabmixer.</p>
+    </div>
+    <ol class="tl" id="bsh"></ol>
+  </div>
+</section>
+
+<section class="s" style="--gx:100%;--gy:100%" aria-label="PMI und ZYN">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">PMI · ZYN</p>
+      <h2><em>Lasergravur</em> auf Weltreise.</h2>
+      <p class="lead"><span data-n="37">37</span> Aufträge für PMI und die Marke ZYN.</p>
+      <p>Unsere Gravur-Stationen, an denen Kundinnen und Kunden ihre ZYN-Dose personalisieren lassen, sind inzwischen an Flughäfen und in Märkten rund um die Welt im Einsatz. Dazu kamen Handyspiele, Taschen und Verpackungen.</p>
+      <div class="chips"><span>Gravur-Stationen</span><span>Handyspiele</span><span>Flughafen Stockholm</span><span>Messe in Cannes</span><span>Duft-Box</span><span>Taschen und Verpackungen</span></div>
+    </div>
+    <ol class="route" id="route"></ol>
+  </div>
+</section>
+
+<section class="s" style="--gx:50%;--gy:115%" aria-label="Braun und Clearblue">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Braun und Clearblue</p>
+      <h2>Schulungen, Regale und <em>erste KI-Projekte</em>.</h2>
+      <p>Für Braun haben wir Online-Schulungen für das Verkaufspersonal gebaut, Etiketten, Regale und Displays für Rasierer und Haarentfernung gestaltet und zum ersten Mal Projekte mit KI ausprobiert.</p>
+      <p>Clearblue feierte 40 Jahre: mit Kampagne, neuen Verpackungsmustern, Schulungsvideo und Flyer.</p>
+    </div>
+    <div class="duo">
+      <div><div class="big"><span data-n="77">77</span></div><span>Aufträge von Braun</span></div>
+      <div><div class="big" style="color:#fff"><span data-n="40">40</span></div><span>Jahre Clearblue</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="--gx:85%;--gy:-10%" aria-label="Sony">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Neuer Spielstand</p>
+      <h2><em>PlayStation</em> zieht in den MediaMarkt MyZeil.</h2>
+      <p class="lead">Für Sony planen wir eine eigene PlayStation-Fläche im MediaMarkt auf der Frankfurter Zeil. Die Fläche wurde vor Ort per Handy in 3D gescannt, Gabriel hat sie nachgebaut, am 3. Dezember war Kick-off.</p>
+      <p>Dazu kamen neue Regalwände für Elektronikmärkte in Österreich.</p>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="floor"></svg></div>
+  </div>
+</section>
+
+<section class="s" style="--gx:5%;--gy:100%" aria-label="Meiste Mails">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in">
+    <div>
+      <p class="kick">Am häufigsten im Verteiler</p>
+      <h2><em>Stefan</em>, der CC-König.</h2>
+      <p>So oft standen sie 2026 als Empfänger in unseren Mail-Verläufen.</p>
+    </div>
+    <div class="rows" id="crew"></div>
+  </div>
+</section>
+
+<section class="s" style="--gx:50%;--gy:110%" aria-label="Danke">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in one">
+    <div>
+      <p class="kick">2026 haben gespielt</p>
+      <p class="names">Stefan · Christian · Udo · Angelina · Anna · Sarah · Gabriel · Marc · Adrian · Kerstin · Anne <em>und alle, die hier fehlen.</em></p>
+      <p class="lead">Danke an Nicolas für die BSH-Übergabe im März und an unsere Partner bei RCOM für jede fertige Druckdatei.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="--gx:12%;--gy:108%" aria-label="Ende">
+  <div class="wm" aria-hidden="true"><b>TMC The Marketing Company</b><i>USE THE FULL POTENTIAL OF YOUR BRAND</i></div>
+  <div class="in one">
+    <div>
+      <h1>Auf <em>2027</em>.</h1>
+      <p class="lead">Neue Projekte, neue Codenamen. Hoffentlich weniger Runden.</p>
+      <button class="again" id="again" type="button">Nochmal ansehen</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<p class="hint" id="hint">← → zum Blättern</p>
+<div class="nav"><button id="prev" type="button" aria-label="Zurück">‹</button><button id="next" type="button" aria-label="Weiter">›</button></div>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.s')];
+const bar=document.getElementById('bar');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+const fmt=n=>n.toLocaleString('de-DE');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const clients=[["PMI · ZYN","Nikotinbeutel, Gravur und Spiele",31],["BSH","Hausgeräte von Bosch und Siemens",21],["Braun","Rasierer und Haarentfernung",20],["Clearblue","Schwangerschafts- und Ovulationstests",5],["Sony","PlayStation",4]];
+document.getElementById('clients').innerHTML=clients.map((c,i)=>`<div class="row"><b>${i+1}</b><div class="nm">${c[0]}<small>${c[1]}</small></div><div class="v">${c[2]} Projekte</div><div class="track"><span style="--w:${Math.round(c[2]/31*100)}%"></span></div></div>`).join('');
+
+const codes=[["Atlas","Brauns Online-Schulung","25×"],["Hydra","Braun-Rasierer","7×"],["Cleopatra","Braun-Haarentfernung","5×"],["Unlimited","Bosch-Akkusauger","5 Modelle"],["Arlanda Cathedral","ZYN am Flughafen Stockholm","2×"]];
+document.getElementById('codes').innerHTML=codes.map((c,i)=>`<div class="row"><b>${i+1}</b><div class="nm">${c[0]}<small>${c[1]}</small></div><div class="v">${c[2]}</div></div>`).join('');
+
+const bsh=[["März","Anne übernimmt die BSH-Projekte von Nicolas"],["April","Display für Bosch-Küchengeräte geht nach sechs Runden raus"],["Juni","Infografiken für ein BSH-Führungskräftetreffen"],["Sept.","Regal-Display auf der IFA in Berlin"],["18. Nov.","Besuch bei BSH in München"],["Dez.","Neue Ideen für 2027 in Arbeit"]];
+document.getElementById('bsh').innerHTML=bsh.map(r=>`<li><time>${r[0]}</time><span>${r[1]}</span></li>`).join('');
+
+const route=[["Athen","Flughafen, Mai"],["Frankfurt","Flughafen, Mai"],["Lausanne","beim Kunden, Mai"],["Jakarta","Juni"],["Genf","Sommer"],["Rumänien und Jeddah","Upgrades im November"]];
+document.getElementById('route').innerHTML=route.map(r=>`<li>${r[0]}<small>${r[1]}</small></li>`).join('');
+
+const crew=[["Stefan","meist im CC",700],["Nicolas","bei BSH",560],["Marc und Adrian","Grafik und Druckdaten",140],["Udo","Kreation",80]];
+document.getElementById('crew').innerHTML=crew.map((c,i)=>`<div class="row"><b>${i+1}</b><div class="nm">${c[0]}<small>${c[1]}</small></div><div class="v">≈ ${fmt(c[2])}</div><div class="track"><span style="--w:${Math.round(c[2]/700*100)}%"></span></div></div>`).join('');
+
+const st=[["Akkusauger","#dcbe63","#000",4,8,-8],["Saugroboter","#fff","#000",44,4,6],["Espresso","#511a9c","#fff",10,30,4],["Garantie","#000","#dcbe63",50,32,-5],["Vollautomat","#fff","#000",6,54,7],["Staubbox","#ac499c","#fff",52,58,-9],["Abu Dhabi","#dcbe63","#000",20,78,-3],["Bosch","#000","#fff",60,80,8]];
+document.getElementById('stick').innerHTML=st.map(s=>`<span style="background:${s[1]};color:${s[2]};left:${s[3]}%;top:${s[4]}%;transform:rotate(${s[5]}deg)">${s[0]}</span>`).join('');
+
+const svgs={
+cover:(W,H)=>{const r=Math.min(W,H);const cx=W/2,cy=H/2;const names=["BSH","Braun","PMI · ZYN","Clearblue","Sony"];let o=`<text x="${cx}" y="${cy+r*.2}" text-anchor="middle" font-size="${r*.62}" font-weight="900" font-stretch="125%" fill="none" stroke="#dcbe63" stroke-width="2.5" opacity=".9">26</text>`;names.forEach((n,i)=>{const y=H*(.12+i*.19),x=W*(i%2?.72:.28),a=i%2?6:-6;o+=`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-${n.length*9+22}" y="-22" width="${n.length*18+44}" height="44" rx="22" fill="${i%2?'#fff':'#dcbe63'}"/><text y="7" text-anchor="middle" font-size="19" font-weight="700" font-family="Montserrat,sans-serif" fill="#000">${n}</text></g>`});return o},
+mail:(W,H)=>{let o='';const w=Math.min(W*.62,300),h=w*.62;for(let i=0;i<7;i++){const x=W/2-w/2+(i-3)*W*.045,y=H/2-h/2+(i-3)*H*.05,a=(i-3)*5;o+=`<g transform="rotate(${a} ${x+w/2} ${y+h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${i==6?'#dcbe63':'#0b0710'}" stroke="#dcbe63" stroke-width="2"/><path d="M${x+6} ${y+8} L${x+w/2} ${y+h*.55} L${x+w-6} ${y+8}" fill="none" stroke="${i==6?'#000':'#dcbe63'}" stroke-width="2"/></g>`}return o},
+rings:(W,H)=>{const cx=W/2,cy=H/2,R=Math.min(W,H)*.47;let o='';for(let i=6;i>=1;i--){const r=R*i/6;if(i==6){o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#dcbe63"/>`;o+=`<text x="${cx}" y="${cy-r+R/12+7}" text-anchor="middle" font-size="18" font-weight="700" font-family="Montserrat,sans-serif" fill="#000">6</text>`;continue}o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${i%2?'#000':'#511a9c'}" stroke="#dcbe63" stroke-width="2"/>`;o+=`<text x="${cx}" y="${cy-r+R/12+7}" text-anchor="middle" font-size="18" font-weight="700" font-family="Montserrat,sans-serif" fill="${i==6?'#000':'#dcbe63'}">${i}</text>`}return o},
+floor:(W,H)=>{const n=8,s=Math.min(W,H)*.09,cx=W/2,cy=H*.52;let o='';const p=(i,j)=>[cx+(i-j)*s,cy+(i+j-n)*s*.5];for(let i=0;i<n;i++)for(let j=0;j<n;j++){const hot=i>=2&&i<=5&&j>=3&&j<=6;const a=p(i,j),b=p(i+1,j),c=p(i+1,j+1),d=p(i,j+1);o+=`<path d="M${a} L${b} L${c} L${d}Z" fill="${hot?'#dcbe63':'#140c22'}" stroke="#511a9c" stroke-width="1"/>`}const t=p(3.5,4.5);o+=`<rect x="${t[0]-s*.9}" y="${t[1]-s*2.6}" width="${s*1.8}" height="${s*2.4}" rx="6" fill="#fff"/><text x="${t[0]}" y="${t[1]-s*1.2}" text-anchor="middle" font-size="16" font-weight="800" font-family="Montserrat,sans-serif" fill="#000">PS</text>`;return o}
+};
+const drawers=[];
+for(const id in svgs){const s=document.getElementById(id);const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(W&&H)s.innerHTML=svgs[id](W,H)};drawers.push(draw);const ro=new ResizeObserver(draw);ro.observe(s)}
+
+bar.innerHTML=slides.map(()=>'<i></i>').join('');
+const ticks=[...bar.children];
+let cur=-1;
+const count=sl=>{for(const el of sl.querySelectorAll('[data-n]')){const n=+el.dataset.n;if(reduce){el.textContent=fmt(n);continue}const t0=performance.now(),d=900;const step=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=fmt(Math.round(n*(1-(1-k)**3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+for(const tr of sl.querySelectorAll('.track span')){const w=tr.style.getPropertyValue('--w');tr.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.width=w}))}};
+const setCur=i=>{if(i===cur)return;cur=i;ticks.forEach((t,k)=>t.classList.toggle('on',k<=i));prev.disabled=i===0;next.disabled=i===slides.length-1;count(slides[i])};
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'})};
+deck.addEventListener('scroll',()=>{setCur(Math.round(deck.scrollLeft/deck.clientWidth))},{passive:true});
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+document.getElementById('again').addEventListener('click',()=>go(0));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+deck.addEventListener('click',e=>{if(e.target.closest('button,a'))return;if(getSelection().toString())return;e.clientX<innerWidth*.3?go(cur-1):go(cur+1)});
+setCur(0);
+}
+</script>
+</body>
+</html>
